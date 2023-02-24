@@ -304,7 +304,8 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # DCK properties based on target
 PRODUCT_PROPERTY_OVERRIDES += \
-    ro.gms.dck.eligible_wcc=3
+    ro.gms.dck.eligible_wcc=3 \
+    ro.gms.dck.se_capability=1
 
 # Set support hide display cutout feature
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -347,7 +348,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Enable camera exif model/make reporting
 PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.camera.exif_reveal_make_model=true
+    persist.vendor.camera.exif_reveal_make_model=true \
+    persist.vendor.camera.front_720P_always_binning=true
 
 # RKPD
 PRODUCT_PRODUCT_PROPERTIES += \
