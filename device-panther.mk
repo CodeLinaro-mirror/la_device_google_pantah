@@ -165,7 +165,19 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.bluetooth.leaudio_offload.supported=true \
     persist.bluetooth.leaudio_offload.disabled=false \
-    ro.bluetooth.leaudio_switcher.supported=true
+    ro.bluetooth.leaudio_switcher.supported=true \
+    bluetooth.profile.bap.unicast.client.enabled=true \
+    bluetooth.profile.csip.set_coordinator.enabled=true \
+    bluetooth.profile.hap.client.enabled=true \
+    bluetooth.profile.mcp.server.enabled=true \
+    bluetooth.profile.ccp.server.enabled=true \
+    bluetooth.profile.vcp.controller.enabled=true \
+
+# Bluetooth LE Audio CIS handover to SCO
+# Set the property only if the controller doesn't support CIS and SCO
+# simultaneously. More details in b/242908683.
+PRODUCT_PRODUCT_PROPERTIES += \
+    persist.bluetooth.leaudio.notify.idle.during.call=true
 
 # LE Auido Offload Capabilities setting
 PRODUCT_COPY_FILES += \
@@ -279,7 +291,7 @@ PRODUCT_VENDOR_PROPERTIES += \
 
 # Increment the SVN for any official public releases
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.build.svn=15
+    ro.vendor.build.svn=18
 
 # DCK properties based on target
 PRODUCT_PROPERTY_OVERRIDES += \
@@ -324,7 +336,8 @@ PRODUCT_PRODUCT_PROPERTIES += \
 
 # Enable camera exif model/make reporting
 PRODUCT_VENDOR_PROPERTIES += \
-    persist.vendor.camera.exif_reveal_make_model=true
+    persist.vendor.camera.exif_reveal_make_model=true \
+    persist.vendor.camera.front_720P_always_binning=true
 
 # RKPD
 PRODUCT_PRODUCT_PROPERTIES += \
@@ -343,9 +356,6 @@ PRODUCT_PRODUCT_PROPERTIES += \
 # Device features
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/handheld_core_hardware.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/handheld_core_hardware.xml
-
-# Virtual fingerprint HAL
-PRODUCT_PACKAGES_DEBUG += android.hardware.biometrics.fingerprint-service.example
 
 # Setup Wizard device-specific settings
 PRODUCT_PRODUCT_PROPERTIES += \
