@@ -140,7 +140,7 @@
             "Type":"BCL_PERCENTAGE",
             "HotThreshold":[
                 "NAN",
-                20,
+                "NAN",
                 80,
                 "NAN",
                 "NAN",
@@ -148,10 +148,7 @@
                 "NAN"
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "PollingDelay":60000,
-            "PassiveDelay":7000,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"BCL_TPU_LOW_TEMP",
@@ -179,7 +176,6 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "tpu_cooling",
@@ -213,7 +209,6 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-gpufreq-0",
@@ -249,7 +244,6 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-gpufreq-0",
@@ -285,7 +279,6 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "tpu_cooling",
@@ -319,7 +312,6 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-gpufreq-0",
@@ -353,11 +345,10 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "tpu_cooling",
-                    "LimitInfo": [0, 0, 0, 0, 3, 3, 3]
+                    "LimitInfo": [0, 0, 0, 0, 6, 6, 6]
                 }
             ]
         },
@@ -385,11 +376,20 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
+            "PollingDelay":0,
+            "PassiveDelay":1000,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-cpufreq-2",
                     "LimitInfo": [0, 0, 0, 0, 7, 7, 7]
+                },
+                {
+                    "CdevRequest": "thermal-gpufreq-0",
+                    "LimitInfo": [0, 0, 0, 0, 3, 3, 3]
+                },
+                {
+                    "CdevRequest": "tpu_cooling",
+                    "LimitInfo": [0, 0, 0, 0, 5, 5, 5]
                 }
             ]
         },
@@ -444,7 +444,8 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
+            "PollingDelay":0,
+            "PassiveDelay":1000,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-cpufreq-2",
@@ -484,7 +485,8 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
+            "PollingDelay":0,
+            "PassiveDelay":1000,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-cpufreq-2",
@@ -524,7 +526,8 @@
             "VrThreshold":"NAN",
             "Multiplier":1,
             "Monitor":true,
-            "PassiveDelay":500,
+            "PollingDelay":0,
+            "PassiveDelay":1000,
             "BindedCdevInfo": [
                 {
                     "CdevRequest": "thermal-cpufreq-2",
@@ -562,8 +565,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"ocp_cpu2",
@@ -587,8 +589,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"ocp_tpu",
@@ -612,8 +613,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"ocp_gpu",
@@ -637,8 +637,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"soft_ocp_cpu2",
@@ -662,8 +661,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"soft_ocp_cpu1",
@@ -687,8 +685,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"soft_ocp_tpu",
@@ -712,8 +709,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"soft_ocp_gpu",
@@ -737,8 +733,7 @@
                 0.0
             ],
             "VrThreshold":"NAN",
-            "Multiplier":1,
-            "Monitor":true
+            "Multiplier":1
         },
         {
             "Name":"TPU",
@@ -784,41 +779,6 @@
             "Name":"tpu_cooling",
             "Type":"NPU",
             "WritePath":"/dev/thermal/cdev-by-name/tpu_cooling/user_vote"
-        }
-    ],
-    "PowerRails":[
-        {
-            "Name":"PPVAR_VSYS_PWR_DISP"
-        },
-        {
-            "Name":"VSYS_PWR_MODEM"
-        },
-        {
-            "Name":"S2M_VDD_CPUCL2",
-            "PowerSampleDelay":14000,
-            "PowerSampleCount":5
-
-        },
-        {
-            "Name":"S3M_VDD_CPUCL1",
-            "PowerSampleDelay":14000,
-            "PowerSampleCount":5
-        },
-        {
-            "Name":"S4M_VDD_CPUCL0",
-            "PowerSampleDelay":14000,
-            "PowerSampleCount":5
-        },
-        {
-            "Name":"S5M_VDD_INT"
-        },
-        {
-            "Name":"S1M_VDD_MIF"
-        },
-        {
-            "Name":"S2S_VDD_G3D",
-            "PowerSampleDelay":14000,
-            "PowerSampleCount":5
         }
     ]
 }
